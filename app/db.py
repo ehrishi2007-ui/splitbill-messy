@@ -64,7 +64,11 @@ def get_group(group_id):
             "SELECT name FROM members WHERE group_id = ? ORDER BY position",
             (group_id,),
         ).fetchall()
-        return {"id": row["id"], "name": row["name"], "participants": [item["name"] for item in members]}
+        return {
+            "id": row["id"],
+            "name": row["name"],
+            "participants": [item["name"] for item in members],
+        }
     finally:
         conn.close()
 

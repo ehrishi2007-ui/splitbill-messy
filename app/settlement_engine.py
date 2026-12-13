@@ -2,7 +2,8 @@ from app.currency_utils import format_paise, parse_paise
 
 
 def balances_for(expenses, members):
-    return {member: round(amount / 100, 2) for member, amount in _balances_paise(expenses, members).items()}
+    raw = _balances_paise(expenses, members)
+    return {member: round(amount / 100, 2) for member, amount in raw.items()}
 
 
 def _balances_paise(expenses, members):
