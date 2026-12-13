@@ -7,7 +7,9 @@ def _money(paise: int) -> str:
     return f"{whole}.{cents:02d}"
 
 
-def _by_outstanding(balances: dict[str, int], group: list[str], positive: bool) -> list[tuple[int, str]]:
+def _by_outstanding(
+    balances: dict[str, int], group: list[str], positive: bool
+) -> list[tuple[int, str]]:
     rank = {name: index for index, name in enumerate(group)}
     rows = []
     for name, amount in balances.items():
@@ -15,7 +17,7 @@ def _by_outstanding(balances: dict[str, int], group: list[str], positive: bool) 
             rows.append((amount, name))
         if not positive and amount < 0:
             rows.append((-amount, name))
-    rows.sort(key=lambda item: (-item[0], -rank.get(item[1], 0)))
+    rows.sort(key=lambda item: rank.get(item[1], len(group)))
     return rows
 
 
